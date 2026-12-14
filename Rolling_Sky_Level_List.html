@@ -960,11 +960,7 @@
         <span data-i18n="language">Language</span>
         <select class="lang-select" onchange="changeLanguage(this.value)">
             <option value="en">English</option>
-            <option value="es">Español</option>
             <option value="ja">日本語</option>
-            <option value="zh-CN">简体中文</option>
-            <option value="zh-TW">繁体中文</option>
-            <option value="ko">한국어</option>
         </select>
     </div>
 
@@ -1115,18 +1111,6 @@
             modal_cancel: "Cancel", modal_confirm: "Clear All",
             legend_basic: "Basic Clear (Level Complete)", legend_perfect: "Perfect Clear (All Gems/Crowns)"
         },
-        es: {
-            title: "Rolling Sky Lista de Niveles", back_portal: "Back to Portal", by_difficulty: "Por Dificultad", all_levels: "Todos los Niveles",
-            official_levels: "Niveles Oficiales", event_levels: "Niveles de Evento", mini_levels: "Mini Niveles",
-            fanmade: "Fanmade", cocreation: "Co-creación", level_name: "Nombre del Nivel", difficulty: "Dificultad",
-            search_placeholder: "Buscar nombre de nivel...", clear_btn: "Borrar Búsqueda", remove_checks_btn: "Quitar Todas las Marcas",
-            menu_title: "Menú", language: "Idioma", dark_mode: "Modo Oscuro",
-            confirm_clear_all: "¿Estás seguro de que quieres desmarcar todos los niveles?",
-            progress_title: "Progreso Total",
-            filter_all: "Todos los Estados", filter_uncompleted: "No completado", filter_basic: "Básico completado", filter_perfect: "Perfecto completado",
-            modal_cancel: "Cancelar", modal_confirm: "Quitar",
-            legend_basic: "Completado Básico (Nivel completado)", legend_perfect: "Completado Perfecto (Todas las Gemas/Coronas)"
-        },
         ja: {
             title: "ローリングスカイ ステージ一覧", back_portal: "ポータルに戻る", by_difficulty: "難易度順一覧", all_levels: "全一覧",
             official_levels: "公式ステージ", event_levels: "イベントステージ", mini_levels: "ミニステージ",
@@ -1138,42 +1122,6 @@
             filter_all: "すべてのステータス", filter_uncompleted: "未クリア", filter_basic: "基本クリア済", filter_perfect: "パーフェクトクリア済",
             modal_cancel: "キャンセル", modal_confirm: "解除する",
             legend_basic: "基本クリア（ステージクリア）", legend_perfect: "パーフェクトクリア（全ジェム・王冠回収）"
-        },
-        "zh-CN": {
-             title: "滚动的天空 关卡目录", back_portal: "Back to Portal", by_difficulty: "难度排序", all_levels: "全部关卡",
-             official_levels: "官方关卡", event_levels: "活动关卡", mini_levels: "迷你关卡",
-             fanmade: "饭製", cocreation: "共创", level_name: "关卡名称", difficulty: "难度",
-             search_placeholder: "输入关卡名称搜索...", clear_btn: "清除搜索", remove_checks_btn: "清除所有勾选",
-             menu_title: "菜单", language: "语言", dark_mode: "深色模式",
-             confirm_clear_all: "确定要取消所有已通关的勾选吗?",
-             progress_title: "总通关进度",
-             filter_all: "全部状态", filter_uncompleted: "未通关", filter_basic: "基本已通关", filter_perfect: "完全已通关",
-             modal_cancel: "取消", modal_confirm: "确定清除",
-             legend_basic: "基础通关（关卡完成）", legend_perfect: "完美通关（全部宝石/皇冠）"
-        },
-        "zh-TW": {
-             title: "滾動的天空 關卡目錄", back_portal: "Back to Portal", by_difficulty: "難度排序", all_levels: "全部關卡",
-             official_levels: "官方關卡", event_levels: "活動關卡", mini_levels: "迷你關卡",
-             fanmade: "飯製", cocreation: "共創", level_name: "關卡名稱", difficulty: "難度",
-             search_placeholder: "輸入關卡名稱搜索...", clear_btn: "清除搜索", remove_checks_btn: "清除所有勾選",
-             menu_title: "菜單", language: "語言", dark_mode: "深色模式",
-             confirm_clear_all: "確定要取消所有已通關的勾選嗎?",
-             progress_title: "總通關進度",
-             filter_all: "全部狀態", filter_uncompleted: "未通關", filter_basic: "基本已通關", filter_perfect: "完全已通關",
-             modal_cancel: "取消", modal_confirm: "確定清除",
-             legend_basic: "基礎通關（關卡完成）", legend_perfect: "完美通關（全部寶石/皇冠）"
-        },
-        ko: {
-             title: "롤링 스카이 스테이지 목록", back_portal: "Back to Portal", by_difficulty: "난이도별 목록", all_levels: "전체 목록",
-            official_levels: "공식 스테이지", event_levels: "이벤트 스테이지", mini_levels: "미니 스테이지",
-            fanmade: "팬메이드", cocreation: "공동 창작", level_name: "스테이지 이름", difficulty: "난이도",
-            search_placeholder: "스테이지 이름 검색...", clear_btn: "검색 초기화", remove_checks_btn: "클리어 체크 해제",
-            menu_title: "메뉴", language: "언어", dark_mode: "다크 모드",
-            confirm_clear_all: "모든 클리어 체크를 해제하시겠습니까?",
-            progress_title: "전체 클리어 진행도",
-            filter_all: "모든 상태", filter_uncompleted: "미클리어", filter_basic: "기본 클리어", filter_perfect: "퍼펙트 클리어",
-            modal_cancel: "취소", modal_confirm: "해제",
-            legend_basic: "기본 클리어 (스테이지 완료)", legend_perfect: "퍼펙트 클리어 (모든 보석/왕관 회수)"
         }
     };
 
@@ -1345,7 +1293,7 @@
             "plus": {
                 1: ["Illusion (A)", "Hoop Dream (B)", "Tropical Tides (B)", "Venus", "Skeleton Party", "Cobweb", "The Eye of Horus", "Illusion (B)", "Jack-O'-Lantern", "Eternity", "Space Station", "Atomic Energy", "Clown Park", "DelighT-une"],
                 2: ["Temple Fair", "Stars (A)", "Djinni", "Falling Blossoms", "JOKER", "Desolate Area", "Eternal Journey", "Dazzle", "Samba", "The Shadow Warrior", "Martial World", "Haunted Hunt", "Football Field"],
-                3: ["Candy", "Otherworld", "Kung Fu", "Rainbow Castle", "Pirate Ship", "Midnight-Go-Round", "Abyss Traps", "Iron Tide", "The Brazil Carnival", "Tactic Core", "Collapsed Stage", "Game Zone", "Moonlight Swordsman", "Unlock the Future", "Canyon Encounters", "Matrix", "Fantastic Sweet House", "Phantom", "Anniversary", "Departure Prelude", "Revival"],
+                3: ["Candy", "Otherworld", "Constellations", "Kung Fu", "Rainbow Castle", "Pirate Ship", "Midnight-Go-Round", "Abyss Traps", "Iron Tide", "The Brazil Carnival", "Tactic Core", "Collapsed Stage", "Game Zone", "Moonlight Swordsman", "Unlock the Future", "Canyon Encounters", "Matrix", "Fantastic Sweet House", "Phantom", "Anniversary", "Departure Prelude", "Revival"],
                 4: ["City", "Sci-Tech", "Chieftain", "Wasteland Wildsands", "Interstellar Leap", "Tetris", "Circus", "Reggae", "Blazing Tracks", "Ecliptic", "Naval Battle", "Dino Disco (A)", "Morning Dawn", "Relics", "Varying Christmas", "Lost City", "Street Basketball", "The Day of the Dead", "Sunset Glow", "Monster Chorus", "Hub", "Legendary Racing", "Halloween Missing Case", "Zone 22"],
                 5: ["Rhythm Party", "Flower Dance", "Future Stronghold", "Industrial Base", "Cthulhu", "Reindeers' Gift", "Poker", "Grotesque Playhouse", "Deep Space", "Midnight Carnival", "Ghost Samurai", "Mirrorworld", "E-labyrinth", "Christmas", "Dinosaur Valley", "Horizon Cruise", "Neon", "American Football", "Steam Era", "Phantom Thief", "RoboToy", "Cube", "Unending Voyage"],
                 6: ["Nirvana", "Happy Birthday", "Lov-E", "The 4th Anniversary", "Auspicious Jade Rabbit", "Our Story Onwards", "TiMe-mory"]
@@ -1472,7 +1420,7 @@
         {"m_no": "Level 95", "m_name": "Grotesque Playhouse", "m_diff": "★5", "b1_no": "Bonus 90", "b1_name": "Collapsed Stage", "b1_diff": "★3", "b2_no": "", "b2_name": "", "b2_diff": ""},
         {"m_no": "Level 96A\nLevel96B", "m_name": "Departure Prelude\nOur Story Onwards", "m_diff": "★3\n★6", "b1_no": "Bonus 91", "b1_name": "Unending Voyage", "b1_diff": "★5", "b2_no": "", "b2_name": "", "b2_diff": ""},
 	{"m_no": "Level 97", "m_name": "Halloween Missing Case", "m_diff": "★4", "b1_no": "Bonus 92", "b1_name": "Haunted Hunt", "b1_diff": "★2", "b2_no": "", "b2_name": "", "b2_diff": ""},
-	{"m_no": "Level 98", "m_name": "Ecliptic", "m_diff": "★4", "b1_no": "", "b1_name": "", "b1_diff": "", "b2_no": "", "b2_name": "", "b2_diff": ""},
+	{"m_no": "Level 98", "m_name": "Ecliptic", "m_diff": "★4", "b1_no": "Bonus 93", "b1_name": "Constellations", "b1_diff": "★3", "b2_no": "", "b2_name": "", "b2_diff": ""},
         {"m_no": "Mini Level 1A\nMini Level 1B", "m_name": "Tropical Tides (A)\nTropical Tides (B)", "m_diff": "★1\n★1", "b1_no": "", "b1_name": "", "b1_diff": "", "b2_no": "", "b2_name": "", "b2_diff": ""},
         {"m_no": "Mini Level 2", "m_name": "Gemini", "m_diff": "★3", "b1_no": "", "b1_name": "", "b1_diff": "", "b2_no": "", "b2_name": "", "b2_diff": ""},
         {"m_no": "Mini Level 3", "m_name": "Forest (A)", "m_diff": "★3", "b1_no": "", "b1_name": "", "b1_diff": "", "b2_no": "", "b2_name": "", "b2_diff": ""},
