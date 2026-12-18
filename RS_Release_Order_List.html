@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="doc-title">RS Release Order List</title>
+
+    <!-- ==========================================================================
+       ファビコン設定 (Rolling_Sky_title_logo.ico)
+       ========================================================================== -->
+    <link rel="icon" href="Rolling_Sky_title_logo.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="Rolling_Sky_title_logo.ico" type="image/x-icon">
+
+    <style>
+        /* ==========================================================================
+           1. CSS変数（ライト／ダークテーマ定義）
+           ========================================================================== */
+        :root {
+            --bg-color: #f4f6f9;
+            --text-color: #333333;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --input-border: #cbd5e1;
+            --header-text: #2c3e50;
+            --sub-header-text: #2980b9;
+            --btn-bg: #e2e8f0;
+            --btn-text: #475569;
+            --btn-hover: #cbd5e1;
+            --table-odd-bg: #f8fafc;
+            --hover-bg: #e2e8f0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+            --toggle-bg: #cbd5e1;
+            --toggle-handle: #ffffff;
+            --toggle-text: #475569;
+            --toggle-border: #94a3b8;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121824;
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --input-border: #475569;
+            --header-text: #f1f5f9;
+            --sub-header-text: #38bdf8;
+            --btn-bg: #334155;
+            --btn-text: #cbd5e1;
+            --btn-hover: #475569;
+            --table-odd-bg: #182232;
+            --hover-bg: #2d3748;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+            --toggle-bg: #1e293b;
+            --toggle-handle: #38bdf8;
+            --toggle-text: #ffffff;
+            --toggle-border: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ==========================================================================
+           2. 基本要素 & レイアウト
+           ========================================================================== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 130px 0 20px 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            color: var(--header-text);
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+            margin-top: 0;
+            scroll-margin-top: 90px;
+        }
+
+        h3 {
+            color: var(--sub-header-text);
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+            scroll-margin-top: 90px;
+        }
+
+        /* ==========================================================================
+           3. ヘッダー
+           ========================================================================== */
+        .site-header {
+            background-color: #3498db;
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+            padding: 35px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: padding 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .site-header h1 {
+            margin: 0;
+            font-size: 34px;
+            font-weight: bold;
+            color: #ffffff;
+            text-align: left;
+            flex: 1;
+            transition: font-size 0.3s ease;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .site-header.scrolled {
+            padding: 10px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .site-header.scrolled h1 {
+            font-size: 18px;
+        }
+
+        /* ==========================================================================
+           4. コントロールパーツ（検索・フィルター）
+           ========================================================================== */
+        .control-panel {
+            background: var(--card-bg);
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: background 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input[type="text"] {
+            width: 100%;
+            padding: 10px 36px 10px 14px;
+            font-size: 14px;
+            border: 1px solid var(--input-border);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.3s ease, color 0.3s ease, box-shadow 0.2s ease;
+        }
+
+        .search-box input[type="text"]:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .search-clear-icon {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: none;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .search-clear-icon:hover {
+            color: var(--text-color);
+        }
+
+        .lang-select {
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid var(--input-border);
+            border-radius: 6px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.3s ease, color 0.3s ease;
+        }
+
+        .reset-btn {
+            padding: 10px 16px;
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
+        }
+
+        .reset-btn:hover {
+            background-color: var(--btn-hover);
+            transform: translateY(-1px);
+        }
+
+        /* トグルスイッチ */
+        .toggle-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 70px;
+            height: 32px;
+            background-color: var(--toggle-bg);
+            border-radius: 20px;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.3s ease;
+            box-sizing: border-box;
+            padding: 3px;
+            border: 1px solid var(--toggle-border);
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            position: absolute;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 26px;
+            height: 26px;
+            background-color: var(--toggle-handle);
+            border-radius: 50%;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-label {
+            width: 100%;
+            text-align: right;
+            padding-right: 8px;
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--toggle-text);
+        }
+
+        [data-theme="dark"] .theme-toggle-switch .toggle-slider {
+            transform: translateX(38px);
+        }
+
+        [data-theme="dark"] .theme-toggle-switch .toggle-label {
+            text-align: left;
+            padding-left: 8px;
+        }
+
+        /* ==========================================================================
+           5. タブ
+           ========================================================================== */
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--text-muted);
+            background: var(--btn-bg);
+            border: none;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--btn-hover);
+            color: var(--text-color);
+        }
+
+        .tab-btn.active {
+            background: #3498db;
+            color: #ffffff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           6. テーブル
+           ========================================================================== */
+        .table-section {
+            background: var(--card-bg);
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            scroll-margin-top: 90px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        th, td {
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+            line-height: 1.6;
+        }
+
+        th:first-child, td:first-child {
+            border-left: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #2980b9;
+            color: white;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid #2980b9;
+        }
+
+        tbody tr:nth-child(odd) {
+            background-color: var(--table-odd-bg);
+        }
+
+	tbody tr:not(.sub-header-row):not(.merged-row) td:first-child {
+            font-weight: bold;
+        }
+
+	tbody tr.sub-header-row,
+        tbody tr.sub-header-row:nth-child(odd) {
+            background-color: var(--hover-bg);
+        }
+
+        tbody tr.sub-header-row td {
+            font-weight: bold;
+            font-size: 13px;
+            color: var(--header-text);
+            text-align: center;
+            padding: 10px 12px;
+            border-left: 1px solid var(--border-color);
+        }
+
+	tbody tr.merged-row td {
+            font-weight: bold;
+            color: var(--text-color);
+            text-align: center;
+            padding: 8px 10px;
+            border-left: 1px solid var(--border-color);
+        }
+
+	.tables-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .tables-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           7. メニュー
+           ========================================================================== */
+        .menu-toggle-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 8px;
+            width: 42px;
+            height: 42px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .drawer-nav {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 270px;
+            height: 100%;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            z-index: 1002;
+            box-shadow: -4px 0 15px rgba(0, 0, 0, 0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 25px 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .drawer-nav.active {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 10px;
+        }
+
+        .drawer-header h4 {
+            margin: 0;
+            color: var(--header-text);
+            font-size: 18px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .drawer-menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .drawer-menu-list li {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .drawer-menu-list a {
+            display: block;
+            padding: 10px 12px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .drawer-menu-list a.nav-parent {
+            font-weight: bold;
+            color: var(--header-text);
+            background-color: var(--hover-bg);
+        }
+
+        .drawer-theme-box {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-color);
+        }
+
+        .drawer-theme-box .lang-select {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--input-border);
+        }
+
+        .back-to-top-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #2c3e50;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        .back-to-top-btn.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        @media (max-width: 768px) {
+            .site-header { padding: 20px 15px; }
+            .site-header h1 { font-size: 20px; }
+            .tab-btn { padding: 10px 14px; font-size: 13px; flex: 1; text-align: center; }
+            th, td { padding: 6px 6px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+    <h1><a href="index.html" id="main-title" style="color: #ffffff; text-decoration: none;">RS Release Order List</a></h1>
+    <div class="header-controls">
+        <label class="toggle-switch theme-toggle-switch" title="Theme Switch">
+            <input type="checkbox" class="theme-toggle-checkbox" onchange="toggleTheme()">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label theme-toggle-label">Light</span>
+        </label>
+
+        <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="メニューを開く">
+            <span style="font-size: 18px; line-height: 1;">☰</span>
+            <span style="font-size: 9px; font-weight: bold;">MENU</span>
+        </button>
+    </div>
+</header>
+
+<button class="back-to-top-btn" id="backToTopBtn" aria-label="ページの先頭に戻る" onclick="scrollToTop()">
+    <span style="font-size: 14px; line-height: 1; margin-bottom: 2px;">▲</span>
+    <span style="font-size: 9px; font-weight: bold;">TOP</span>
+</button>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<nav class="drawer-nav" id="drawerNav">
+    <div class="drawer-header">
+        <h4 data-i18n="menu_title">Menu</h4>
+        <button class="close-btn" id="closeMenuBtn">&times;</button>
+    </div>
+
+    <div class="drawer-menu-list">
+	<li><a href="index.html" class="nav-parent" style="background-color: #2980b9; color: #ffffff;" data-i18n="back_portal">Back to Portal</a></li>
+    </div>
+
+    <div class="drawer-theme-box">
+        <span data-i18n="language">Language</span>
+        <select class="lang-select" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+        </select>
+    </div>
+
+    <div class="drawer-theme-box">
+        <span data-i18n="dark_mode">Dark Mode</span>
+        <label class="toggle-switch theme-toggle-switch" title="Theme Switch">
+            <input type="checkbox" class="theme-toggle-checkbox" onchange="toggleTheme()">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label theme-toggle-label">Light</span>
+        </label>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- コントロールパネル：検索 -->
+    <div class="control-panel">
+        <div class="search-row">
+            <div class="search-box search-input-wrapper">
+                <input type="text" id="searchInput" placeholder="Search..." oninput="handleSearch()">
+                <button class="search-clear-icon" id="searchClearBtn" onclick="clearSearchInput()" title="Clear text">&times;</button>
+            </div>
+            <button class="reset-btn" onclick="resetSearch()" data-i18n="clear_btn">Clear Search</button>
+        </div>
+    </div>
+
+    <!-- 2列テーブルセクション -->
+    <div class="table-section" id="table-section">
+        <div class="tables-grid">
+            <table id="releaseorder-table-one">
+                <thead>
+                    <tr>
+                        <th data-i18n="overall">Overall</th>
+                        <th data-i18n="officially">Officially</th>
+                        <th>No</th>
+                        <th data-i18n="level">Level Name</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body-one"></tbody>
+            </table>
+
+            <table id="releaseorder-table-two">
+                <thead>
+                    <tr>
+                        <th data-i18n="overall">Overall</th>
+                        <th data-i18n="officially">Officially</th>
+                        <th>No</th>
+                        <th data-i18n="level">Level Name</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body-two"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    /* ==========================================================================
+       1. 多言語対応データ（必要に応じて編集してください）
+       ========================================================================== */
+    const i18nData = {
+        en: {
+            title: "RS Release Order List", back_portal: "Back to Portal",
+            search_placeholder: "Search...", clear_btn: "Clear Search",
+            menu_title: "Menu", language: "Language", dark_mode: "Dark Mode",
+	    overall: "Overall", officially: "Officially", level: "Level Name"
+        },
+        ja: {
+            title: "ローリングスカイ　リリース順一覧", back_portal: "ポータルに戻る",
+            search_placeholder: "検索キーワードを入力...", clear_btn: "検索クリア",
+            menu_title: "メニュー", language: "言語", dark_mode: "ダークモード",
+	    overall: "全ステージ順", officially: "公式ステージ順", level: "ステージ名"
+        }
+    };
+
+    /* ==========================================================================
+       2. データベースデータ（テンプレ：{overall: "", officially: "", no: "", level: ""}）
+       ========================================================================== */
+    const ReleaseOrderData = [
+	{ type: "header", title: "2016" },
+	{overall: "", officially: "1", no: "Level 1B", level: "Massif (B)"},
+	{overall: "", officially: "2", no: "Level 2", level: "Sky"},
+	{overall: "", officially: "3", no: "Level 3", level: "Forest (B)"},
+	{overall: "", officially: "4", no: "Level 4", level: "Desert"},
+	{overall: "", officially: "5", no: "Level 5", level: "Volcano"},
+	{overall: "", officially: "6", no: "Level 6", level: "City"},
+	{overall: "", officially: "7", no: "Level 7", level: "Sci-Tech"},
+	{overall: "", officially: "8", no: "Level 8", level: "Tetris"},
+	{overall: "", officially: "9", no: "Level 9", level: "E-labyrinth"},
+	{overall: "", officially: "10", no: "Level 10", level: "Castle in the Sky"},
+	{overall: "", officially: "11", no: "Level 11", level: "Halloween"},
+	{overall: "", officially: "12", no: "Level 12", level: "Ghost Dance"},
+	{overall: "", officially: "13", no: "Bonus 1B", level: "Illusion (B)"},
+	{overall: "", officially: "14", no: "Level 13", level: "Deep Space"},
+	{overall: "", officially: "15", no: "Level 14", level: "Christmas"},
+	{overall: "", officially: "16", no: "Bonus 2A", level: "Monody (A)"},
+
+	{ type: "header", title: "2017" },
+	{overall: "", officially: "17", no: "Level 15", level: "Kung Fu"},
+	{overall: "", officially: "18", no: "Bonus 3", level: "Candy"},
+	{overall: "", officially: "19", no: "Level 16", level: "1UP"},
+	{overall: "", officially: "20", no: "Bonus 4", level: "8Bits"},
+	{overall: "", officially: "21", no: "Level 17", level: "Cube"},
+	{overall: "", officially: "22", no: "Bonus 5", level: "Matrix"},
+	{overall: "", officially: "23", no: "Level 18", level: "Poker"},
+	{overall: "", officially: "24", no: "Bonus 6", level: "JOKER"},
+	{overall: "", officially: "25", no: "Level 19", level: "Raggae"},
+	{overall: "", officially: "26", no: "Level 20", level: "Relics"},
+	{overall: "", officially: "27", no: "Bonus 7", level: "Mental Rave"},
+	{overall: "", officially: "28", no: "Level 21", level: "Street Basketball"},
+	{overall: "", officially: "29", no: "Bonus 8", level: "Fairy Tale"},
+	{overall: "", officially: "30", no: "Level 22", level: "Midnight Carnival"},
+	{overall: "", officially: "31", no: "Bonus 9", level: "Halloween Escape"},
+	{overall: "", officially: "32", no: "Level 23", level: "Ignite/Old"},
+	{overall: "", officially: "33", no: "Bonus 10A", level: "Hoop Dream (A)"},
+	{overall: "", officially: "34", no: "Level 24", level: "Varying Christmas"},
+	{overall: "", officially: "35", no: "Bonus 11", level: "The Winter"},
+
+	{ type: "header", title: "2018" },
+	{overall: "", officially: "36", no: "Level 0B", level: "Cloud (B)"},
+	{overall: "", officially: "37", no: "Level 25", level: "Neon"},
+	{overall: "", officially: "38", no: "Bonus 12", level: "Laser"},
+	{overall: "", officially: "39", no: "Bonus 13", level: "Dazzle"},
+	{overall: "", officially: "40", no: "Level 26", level: "Egypt"},
+	{overall: "", officially: "41", no: "Bonus 14", level: "The Eye of Horus"},
+	{overall: "", officially: "42", no: "Level 27", level: "Circus"},
+	{overall: "", officially: "43", no: "Bonus 15", level: "Clown Park"},
+	{overall: "", officially: "44", no: "Level 28", level: "World Cup"},
+	{overall: "", officially: "45", no: "Bonus 16", level: "Football Field"},
+	{overall: "", officially: "46", no: "Level 29", level: "Alone"},
+	{overall: "", officially: "47", no: "Bonus 17", level: "Alone Remix"},
+	{overall: "", officially: "48", no: "Level 30", level: "Faded"},
+	{overall: "", officially: "49", no: "Bonus 18", level: "Faded Remix"},
+	{overall: "", officially: "50", no: "Level 31", level: "Happy Birthday"},
+	{overall: "", officially: "51", no: "Bonus 19", level: "Anniversary"},
+	{overall: "", officially: "52", no: "Level 32", level: "Halloween Night"},
+	{overall: "", officially: "53", no: "Bonus 20", level: "Skeleton Party"},
+	{overall: "", officially: "54", no: "Level 33", level: "Faster"},
+	{overall: "", officially: "55", no: "Level 34", level: "Golden Christmas"},
+	{overall: "", officially: "56", no: "Bonus 21", level: "Christmas Gospel"},
+
+	{ type: "header", title: "2019" },
+	{overall: "", officially: "57", no: "Level 35", level: "Alone II"},
+	{overall: null, officially: "(36)", no: "Level 0A", level: "Cloud (A)"},
+	{overall: null, officially: "(1)", no: "Level 1A", level: "Massif (A)"},
+	{overall: null, officially: "(13)", no: "Bonus 1A", level: "Illusion (A)"},
+	{overall: "", officially: "58", no: "Level 36", level: "Spring Festival"},
+	{overall: "", officially: "59", no: "Bonus 22", level: "Lost City"},
+	{overall: "", officially: "60", no: "Level 37", level: "The Spectre"},
+	{overall: "", officially: "61", no: "Mini Level 1B", level: "Tropical Tides (B)"},
+	{overall: "", officially: "62", no: "Mini Level 2", level: "Gemini"},
+	{overall: "", officially: "63", no: "Bonus 23", level: "The Spectre Remix"},
+	{overall: "", officially: "64", no: "Level 38", level: "American Football"},
+	{overall: "", officially: "65", no: "Bonus 24", level: "Championship"},
+	{overall: null, officially: "(61)", no: "Mini Level 1A", level: "Tropical Tides (A)"},
+	{overall: null, officially: "(3)", no: "Mini Level 3", level: "Forest (A)"},
+	{overall: "", officially: "66", no: "Mini Level 4", level: "Pirate Ship"},
+	{overall: "", officially: "67", no: "Level 39", level: "Naval Battle"},
+	{overall: "", officially: "68", no: "Level 40", level: "Microchip"},
+	{overall: "", officially: "69", no: "Bonus 25", level: "Digital Matrix"},
+	{overall: "", officially: "70", no: "Level 41", level: "Dynamic Cube"},
+	{overall: "", officially: "71", no: "Bonus 26A", level: "Sunny (A)"},
+	{overall: "", officially: "72", no: "Level 42", level: "VR Fairyland"},
+	{overall: "", officially: "73", no: "Bonus 27", level: "Unlock the Future"},
+	{overall: "", officially: "74", no: "Level 43", level: "Psychedelic Music"},
+	{overall: "", officially: "75", no: "Bonus 28", level: "Rhythm Party"},
+	{overall: "", officially: "76", no: "Level 44", level: "The 4th Anniversary"},
+	{overall: "", officially: "77", no: "Bonus 29", level: "Birthday Party"},
+	{overall: "", officially: "78", no: "Level 45", level: "Monster Chorus"},
+	{overall: "", officially: "79", no: "Bonus 30", level: "Trick or Treat"},
+	{overall: "", officially: "80", no: "Level 46", level: "Sunset Glow"},
+	{overall: "", officially: "81", no: "Bonus 31", level: "Morning Dawn"},
+	{overall: "", officially: "82", no: "Level 47", level: "Reindeers' Gift"},
+	{overall: "", officially: "83", no: "Bonus 32", level: "Aurora Tour"},
+
+	{ type: "header", title: "2020 - 2022" },
+	{overall: "", officially: "84", no: "Level 48", level: "Kepler's Dream"},
+	{overall: "", officially: "85", no: "Bonus 33A", level: "Stars (A)"},
+	{overall: "", officially: "86", no: "Level 49", level: "Delicacy Temptation"},
+	{overall: "", officially: "87", no: "Bonus 34", level: "Fantastic Sweet House"},
+	{overall: "", officially: "88", no: "Level 50", level: "The Sea"},
+	{overall: "", officially: "89", no: "Bonus 35", level: "Sea World"},
+	{overall: "", officially: "90", no: "Level 51", level: "Steam Era"},
+	{overall: "", officially: "91", no: "Bonus 36", level: "Mechanical Power"},
+	{overall: "", officially: "92", no: "Level 52", level: "Ghost Samurai"},
+	{overall: "", officially: "93", no: "Bonus 37", level: "The Shadow Warrior"},
+	{overall: "", officially: "94", no: "Level 53", level: "Monster City"},
+	{ type: "merged", text: "The Great Hiatus (July 2020 - December 2022)" },
+	{overall: "", officially: "95", no: "Bonus 38A", level: "Goblin Town (A)"},
+
+	{ type: "header", title: "2023" },
+	{overall: "", officially: "96", no: "Level 54", level: "Auspicious Jade Rabbit"},
+	{overall: "", officially: "97", no: "Bonus 39", level: "Tsunami"},
+	{overall: "", officially: "98", no: "Bonus 40", level: "Temple Fair"},
+	{overall: "", officially: "", no: "Fanmade Level 1", level: "Cave"},
+	{overall: "", officially: "", no: "Fanmade Level 2", level: "The Chaos"},
+	{overall: "", officially: "", no: "Fanmade Level 3", level: "Successful Person"},
+	{overall: "", officially: "99", no: "Level 55", level: "Horizon Cruise"},
+	{overall: "", officially: "", no: "Fanmade Level 4", level: "A Dream of 7 Years"},
+	{overall: "", officially: "", no: "Fanmade Level 5", level: "Virtual Futuristic Network"},
+	{overall: "", officially: "100", no: "Level 56", level: "Chess Fortress"},
+	{overall: "", officially: "101", no: "Bonus 41", level: "Interstellar Leap"},
+	{overall: "", officially: "", no: "Co-creation Level 1", level: "Lab-CONFIDENTIAL-"},
+	{overall: "", officially: "102", no: "Bonus 42", level: "Crisscross"},
+	{overall: "", officially: "103", no: "Level 57", level: "Dinosaur Valley"},
+	{overall: "", officially: "", no: "Co-creation Bonus 1", level: "Mutation Crisis"},
+	{overall: "111\n112", officially: "104", no: "Level 58B\nLevel 58A", level: "Love-E\nStorms & Love"},
+	{overall: "", officially: "105", no: "Bonus 43B", level: "Dino Disco (B)"},
+	{overall: "", officially: "", no: "C0-creation Level 2", level: "Jungle Expedition"},
+	{overall: "", officially: "", no: "Fanmade Level 6", level: "Eclipse"},
+	{overall: "", officially: "", no: "Fanmade Level 7", level: "The Breezy Summer"},
+	{overall: "", officially: "106", no: "Bonus 44", level: "Mysterious Trail"},
+	{overall: "", officially: "107", no: "Bonus 45", level: "Starfield"},
+	{overall: "", officially: "108", no: "Bonus 46", level: "Eternal Journey"},
+	{overall: "", officially: "110", no: "Level 59", level: "Flower Dance"},
+	{overall: "", officially: "", no: "Co-creation Bonus 2", level: "Tribal Hunting"},
+	{overall: "", officially: "", no: "Co-creation Level 3", level: "Bouncing City"},
+	{overall: "", officially: "109", no: "Bonus 47", level: "Sweet Paradise"},
+	{overall: "", officially: "111", no: "Bonus 48", level: "Falling Blossoms"},
+	{overall: "", officially: "112", no: "Bonus 49", level: "Cobweb"},
+	{overall: "", officially: "113", no: "Level 60", level: "The Day of the Dead"},
+	{overall: "", officially: "114", no: "Bonus 50", level: "Otherworld"},
+	{overall: "", officially: "", no: "Co-creation Level 4", level: "Melodic Metropolis"},
+	{overall: "", officially: "115", no: "Bonus 51", level: "Jack-O'-Lantern"},
+	{overall: "", officially: "116", no: "Level 61", level: "Mecha"},
+	{overall: "", officially: "", no: "Co-creation Bonus 3", level: "Lively Spirits"},
+	{overall: "", officially: "", no: "Co-creation Bonus 4", level: "Harmonic Streets"},
+	{overall: "", officially: "", no: "Co-creation Level 5", level: "Musical Theater"},
+	{overall: "", officially: "117", no: "Level 62", level: "New Year"},
+	{overall: "", officially: "118", no: "Bonus 52", level: "Snowy Night"},
+
+	{ type: "header", title: "2024" },
+	{overall: "", officially: "119", no: "Bonus 53", level: "Tactic Core"},
+	{overall: "", officially: "", no: "Co-creation Level 6", level: "Observatory"},
+	{overall: "", officially: "120", no: "Level 63", level: "Competition Park"},
+	{overall: "", officially: "121", no: "Bonus 54", level: "Venus"},
+	{overall: "", officially: "122", no: "Bonus 55", level: "Fireworks"},
+	{overall: "", officially: "123", no: "Level 64", level: "Happy"},
+	{overall: "", officially: "", no: "Co-creation Level 7", level: "Knit Kingdom"},
+	{overall: "", officially: "", no: "Fanmade Bonus 1", level: "The Frozen Winter"},
+	{overall: "", officially: "", no: "Co-creation Bonus 5", level: "Moonlit Night Movement"},
+	{overall: "", officially: "", no: "Fanmade Level 8", level: "The Basketball"},
+	{overall: "", officially: "124", no: "Bonus 56", level: "Game Zone"},
+	{overall: "", officially: "125", no: "Bonus 57", level: "Rainbow Castle"},
+	{overall: "", officially: "126", no: "Level 65", level: "The Brazil Carnival"},
+	{overall: "", officially: "", no: "Co-creation Bonus 6", level: "Crescent Moonbeam"},
+	{overall: "", officially: "", no: "Co-creation Bonus 7", level: "Sewing Factory"},
+	{overall: "", officially: "127", no: "Bonus 58", level: "Space Station"},
+	{overall: "", officially: "128", no: "Level 66", level: "Chronos"},
+	{overall: "", officially: "129", no: "Bonus 59", level: "Samba"},
+	{overall: "", officially: "", no: "Co-creation Level 8", level: "Nuclear Energy"},
+	{overall: "", officially: "", no: "Co-creation Bonus 8", level: "Biology Lab"},
+	{overall: "", officially: "130", no: "Level 67", level: "Phantom Thief"},
+	{overall: "", officially: "", no: "Co-creation Level 9", level: "Parade Pageantry"},
+	{overall: "", officially: "131", no: "Bonus 60", level: "Eternity"},
+	{overall: "", officially: "", no: "Co-creation Level 10", level: "Disco Tempo"},
+	{overall: "", officially: "132", no: "Level 68", level: "Enchanted Lamp"},
+	{overall: "", officially: "", no: "Co-creation Bonus 9", level: "Masked Ball"},
+	{overall: "", officially: "133", no: "Bonus 61", level: "Foggy City"},
+	{overall: "", officially: "", no: "Co-creation Level 11", level: "Starlight Desert"},
+	{overall: "", officially: "134", no: "Level 69", level: "Kingdom War"},
+	{overall: "", officially: "", no: "Co-creation Bonus 10", level: "Beach Party-Rock"},
+	{overall: "", officially: "", no: "Co-creation Level 12", level: "Industrial Age"},
+	{overall: "", officially: "135", no: "Bonus 62", level: "Djinni"},
+	{overall: "", officially: "136", no: "Level 70", level: "Westland"},
+	{overall: "", officially: "", no: "Co-creation Bonus 11", level: "Firefly Valley"},
+	{overall: "", officially: "137", no: "Bonus 63", level: "Battle Bastion"},
+	{overall: "", officially: "", no: "Co-creation Level 13", level: "Heartbreak"},
+	{overall: "", officially: "138", no: "Level 71", level: "The Wizard of Oz"},
+	{overall: "", officially: "", no: "Co-creation Bonus 12", level: "Furnace"},
+	{overall: "", officially: "139", no: "Bonus 64", level: "Desolate Area"},
+	{overall: "", officially: "", no: "Co-creation Level 14", level: "Radiant Shadow"},
+	{overall: "", officially: "140", no: "Level 72", level: "Pipeline"},
+	{overall: "", officially: "", no: "Co-creation Bonus 13", level: "Out of Control"},
+	{overall: null, officially: "(32)", no: "Level 23", level: "Ignite"},
+	{overall: "", officially: "", no: "Co-creation Level 15", level: "Fruity Paradise"},
+	{overall: "", officially: "141", no: "Bonus 65", level: "Emerald City"},
+	{overall: "180\n181", officially: "142", no: "Level 73B\nLevel 73A", level: "Nirvana\nRevival"},
+	{overall: "", officially: "143", no: "Bonus 66", level: "Time Machine"},
+	{overall: "", officially: "", no: "Co-creation Bonus 14", level: "Kaleidoscope"},
+	{overall: "", officially: "144", no: "Bonus 67", level: "Hub"},
+	{overall: "", officially: "", no: "Co-creation Level 16", level: "NEWBORN"},
+	{overall: "", officially: "145", no: "Level 74", level: "Passionate Love"},
+	{overall: "", officially: "", no: "Co-creation Bonus 15", level: "Breaking"},
+	{overall: "", officially: "146", no: "Level 75", level: "Canyon Encounters"},
+	{overall: "", officially: "", no: "Co-creation Level 17", level: "Shining Waves"},
+
+	{ type: "header", title: "2025" },
+	{overall: "", officially: "147", no: "Bonus 68", level: "Romantic Afternoon"},
+	{overall: "", officially: "", no: "Co-creation Bonus 16", level: "Sugarfall"},
+	{overall: "", officially: "148", no: "Level 76", level: "RoboToy"},
+	{overall: "", officially: "", no: "Co-creation Bonus 17", level: "Sunshine Ocean"},
+	{overall: "", officially: "", no: "Fanmade Bonus 2", level: "Earth Core Adventure"},
+	{overall: "", officially: "149", no: "Bonus 69", level: "Abyss Traps"},
+	{overall: "", officially: "150", no: "Level 77", level: "Chieftain"},
+	{overall: "", officially: "151", no: "Bonus 70", level: "Accumulator"},
+	{overall: "", officially: "", no: "Co-creation Level 18", level: "Lighthouse Alley"},
+	{overall: "", officially: "152", no: "Level 78", level: "Amusement Park"},
+	{overall: "", officially: "", no: "Co-creation Level 19", level: "Polar Exploration"},
+	{overall: "", officially: "153", no: "Bonus 71", level: "Totem"},
+	{overall: "", officially: "", no: "Co-creation Bonus 18A", level: "Polar Night Wandering/Old"},
+	{overall: "", officially: "154", no: "Level 79", level: "Legendary Racing"},
+	{overall: "", officially: "155", no: "Bonus 72", level: "Midnight-Go-Round"},
+	{overall: "", officially: "", no: "Co-creation Bonus 19", level: "Beach Harbour"},
+	{overall: "", officially: "156", no: "Level 80", level: "Industrial Base"},
+	{overall: "", officially: "", no: "Co-creation Level 20", level: "Twilight Karst Cave"},
+	{overall: "", officially: "157", no: "Bonus 73", level: "Blazing Tracks"},
+	{overall: null, officially: "", no: "Co-creation Bonus 18B", level: "Polar Night Wandering"},
+	{overall: "", officially: "158", no: "Level 81", level: "Magic House"},
+	{overall: "", officially: "159", no: "Bonus 74", level: "Workshop"},
+	{overall: "", officially: "", no: "Co-creation Bonus 20", level: "Axolo-Waltz"},
+	{overall: "", officially: "160", no: "Level 82", level: "Toy Blocks"},
+	{overall: "", officially: "161", no: "Bonus 75", level: "Delusion Circle"},
+	{overall: "", officially: "", no: "Co-creation Level 21", level: "Trailblaze"},
+	{overall: "", officially: "162", no: "Level 83", level: "Cthulhu"},
+	{overall: "", officially: "", no: "Co-creation Bonus 21", level: "Cometbound"},
+	{overall: "", officially: "163", no: "Bonus 76", level: "Cubic Craft"},
+	{overall: "", officially: "164", no: "Level 84", level: "Fission"},
+	{overall: "", officially: "165", no: "Bonus 77", level: "Ghroth"},
+	{overall: "", officially: "", no: "Co-creation Level 22", level: "City of Tomorrow"},
+	{overall: "221\n222", officially: "166", no: "Level 85B\nLevel 85A", level: "TiMe-mory\nDelighT-une"},
+	{overall: "", officially: "167", no: "Bonus 78", level: "Atomic Energy"},
+	{overall: "", officially: "", no: "Co-creation Bonus 22", level: "Celestial Vault"},
+	{overall: "", officially: "168", no: "Bonus 79", level: "MotiF-east"},
+	{overall: "", officially: "", no: "Co-creation Level 23", level: "Meow Meow"},
+	{overall: "", officially: "169", no: "Level 86", level: "Palace Ruins"},
+	{overall: "", officially: "170", no: "Level 87", level: "Wasteland Wildsands"},
+	{overall: "", officially: "171", no: "Bonus 80", level: "Wilderness Aftertaste"},
+	{overall: "", officially: "172", no: "Level 88", level: "Red Empire"},
+
+	{ type: "header", title: "2026" },
+	{overall: "", officially: "173", no: "Bonus 81", level: "Zone 22"},
+	{overall: "", officially: "174", no: "Level 89", level: "Sunset Sword Tomb"},
+	{overall: "", officially: "", no: "Co-creation Bonus 23", level: "Cat Tale"},
+	{overall: "", officially: "175", no: "Bonus 82", level: "Iron Tide"},
+	{overall: "", officially: "176", no: "Bonus 83", level: "Martial World"},
+	{overall: "", officially: "177", no: "Level 90", level: "Buoyancy Field"},
+	{overall: null, officially: "(85)", no: "Bonus 33B", level: "Stars (B)"},
+	{overall: "", officially: "178", no: "Bonus 84", level: "Moonlight Swordsman"},
+	{overall: null, officially: "", no: "Event Level 1", level: "Cloud Fools' Day"},
+	{overall: null, officially: "", no: "Event Level 2", level: "Diamond Craft"},
+	{overall: null, officially: "", no: "Event Level 3", level: "sparT ssybA"},
+	{overall: null, officially: "", no: "Event Level 4", level: "Diagonal Cup"},
+	{overall: "", officially: "179", no: "Level 91", level: "Phantom"},
+	{overall: null, officially: "(95)", no: "Bonus 38B", level: "Goblin Town (B)"},
+	{overall: "", officially: "180", no: "Bonus 85", level: "Convection Domain"},
+	{overall: null, officially: "(105)", no: "Bonus 43A", level: "Dino Disco (A)"},
+	{overall: "", officially: "181", no: "Bonus 86", level: "Twinkling"},
+	{overall: null, officially: "(16)", no: "Bonus 2B", level: "Monody (B)"},
+	{overall: "", officially: "182", no: "Level 92", level: "Mirrorworld"},
+	{overall: null, officially: "(71)", no: "Bonus 26B", level: "Sunny (B)"},
+	{overall: "", officially: "183", no: "Level 93", level: "Future Stronghold"},
+	{overall: "", officially: "184", no: "Bonus 87", level: "Reflection Corridor"},
+	{overall: "", officially: "185", no: "Level 94", level: "Alien Remnants"},
+	{overall: null, officially: "(13)", no: "Bonus 1C", level: "Illusion (C)"},
+	{overall: "", officially: "186", no: "Bonus 88", level: "Fortification Zero"},
+	{overall: "", officially: "187", no: "Level 95", level: "Grotesque Playhouse"},
+	{overall: null, officially: "(1)", no: "Level 1C", level: "Massif (C)"},
+	{overall: "", officially: "188", no: "Bonus 89", level: "Extraterrestrial Duel"},
+	{overall: "", officially: "189", no: "Bonus 90", level: "Collapsed Stage"},
+	{overall: null, officially: "(33)", no: "Bonus 10B", level: "Hoop Dream (B)"},
+	{overall: "249\n250", officially: "190", no: "Level 96B\nLevel 96A", level: "Our Story Onwards\nDeparture Prelude"},
+	{overall: "", officially: "191", no: "Bonus 91", level: "Unending Voyage"},
+	{overall: "", officially: "192", no: "Level 97", level: "Halloween Missing Case"},
+	{overall: "", officially: "193", no: "Bonus 92", level: "Haunted Hunt"},
+	{overall: "", officially: "194", no: "Level 98", level: "Ecliptic"},
+	{overall: "", officially: "195", no: "Bonus 93", level: "Constellations"}
+    ];
+
+function renderTable() {
+        const tbodyOne = document.getElementById('table-body-one');
+        const tbodyTwo = document.getElementById('table-body-two');
+        tbodyOne.innerHTML = '';
+        tbodyTwo.innerHTML = '';
+
+        let nextNumber = 1;
+        let targetBody = tbodyOne;
+        let pendingHeader = null; // 切り替え直前の年号ヘッダーを一時保持
+
+        ReleaseOrderData.forEach((item) => {
+            // 年号ヘッダーは、次のデータ行が左・右どちらに入るか確定してから追加する
+            if (item.type === "header") {
+                if (pendingHeader) {
+                    targetBody.appendChild(pendingHeader);
+                }
+                const headerTr = document.createElement('tr');
+                headerTr.className = "sub-header-row";
+                headerTr.innerHTML = `<td colspan="4">${item.title}</td>`;
+                pendingHeader = headerTr;
+                return;
+            }
+
+            // officially が 101 以上になったら右テーブルへ切り替え
+            const officialNum = Number(item.officially);
+            if (targetBody === tbodyOne && !Number.isNaN(officialNum) && officialNum >= 101) {
+                targetBody = tbodyTwo;
+            }
+
+            // 保留していた年号ヘッダーがあれば先に挿入
+            if (pendingHeader) {
+                targetBody.appendChild(pendingHeader);
+                pendingHeader = null;
+            }
+
+            const tr = document.createElement('tr');
+
+            if (item.type === "merged") {
+                tr.className = "merged-row";
+                tr.innerHTML = `<td colspan="4">${item.text}</td>`;
+                targetBody.appendChild(tr);
+                return;
+            }
+
+            let overallValue = "";
+
+            if (item.overall === null) {
+                overallValue = "";
+            } else if (item.overall !== "") {
+                overallValue = String(item.overall).replace(/\n/g, "<br>");
+
+                const nums = String(item.overall)
+                    .split(/\r?\n/)
+                    .map(v => Number(v.trim()))
+                    .filter(n => !Number.isNaN(n));
+
+                if (nums.length > 0) {
+                    nextNumber = Math.max(...nums) + 1;
+                }
+            } else {
+                overallValue = nextNumber;
+                nextNumber += 1;
+            }
+
+            const noValue = String(item.no).replace(/\n/g, "<br>");
+            const levelValue = String(item.level).replace(/\n/g, "<br>");
+
+            tr.innerHTML = `
+                <td>${overallValue}</td>
+                <td>${item.officially}</td>
+                <td>${noValue}</td>
+                <td>${levelValue}</td>
+            `;
+
+            targetBody.appendChild(tr);
+        });
+
+        if (pendingHeader) {
+            targetBody.appendChild(pendingHeader);
+        }
+    }
+   
+    /* ==========================================================================
+       3. UI制御
+       ========================================================================== */
+    let currentLang = localStorage.getItem('lang') || 'en';
+
+    function changeLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.setAttribute('data-lang', lang);
+        localStorage.setItem('lang', lang);
+        const dict = i18nData[lang] || i18nData['en'];
+
+        document.querySelectorAll('.lang-select').forEach(s => s.value = lang);
+        document.getElementById('doc-title').innerText = dict.title;
+        document.getElementById('main-title').innerText = dict.title;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) el.innerText = dict[key];
+        });
+
+        document.getElementById('searchInput').placeholder = dict.search_placeholder;
+    }
+
+    function updateThemeUI(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('.theme-toggle-checkbox').forEach(cb => cb.checked = (theme === 'dark'));
+        document.querySelectorAll('.theme-toggle-label').forEach(lbl => lbl.innerText = (theme === 'dark') ? 'Dark' : 'Light');
+    }
+
+    function toggleTheme() {
+        const newTheme = (document.documentElement.getAttribute('data-theme') || 'light') === 'light' ? 'dark' : 'light';
+        localStorage.setItem('theme', newTheme);
+        updateThemeUI(newTheme);
+    }
+
+    function closeNavMenu() {
+        document.getElementById('drawerNav').classList.remove('active');
+        document.getElementById('menuOverlay').classList.remove('active');
+    }
+
+    function clearSearchInput() {
+        const input = document.getElementById('searchInput');
+        input.value = '';
+        handleSearch();
+        input.focus();
+    }
+
+    function resetSearch() {
+        clearSearchInput();
+    }
+
+    function handleSearch() {
+        const query = document.getElementById('searchInput').value.trim().toLowerCase();
+        const clearBtn = document.getElementById('searchClearBtn');
+
+        if (query.length > 0) clearBtn.style.display = 'block';
+        else clearBtn.style.display = 'none';
+
+        document.querySelectorAll('tbody tr').forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = (!query || text.includes(query)) ? '' : 'none';
+        });
+    }
+
+    // イベントリスナー設定
+    document.getElementById('menuToggleBtn').addEventListener('click', () => {
+        document.getElementById('drawerNav').classList.add('active');
+        document.getElementById('menuOverlay').classList.add('active');
+    });
+    ['closeMenuBtn', 'menuOverlay'].forEach(id => {
+        document.getElementById(id).addEventListener('click', closeNavMenu);
+    });
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 30) document.getElementById('siteHeader').classList.add('scrolled');
+        else document.getElementById('siteHeader').classList.remove('scrolled');
+
+        if (window.scrollY > 300) document.getElementById('backToTopBtn').classList.add('show');
+        else document.getElementById('backToTopBtn').classList.remove('show');
+    });
+
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    // 初期実行
+    updateThemeUI(localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    changeLanguage(currentLang);
+    renderTable();
+</script>
+
+</body>
+</html>
