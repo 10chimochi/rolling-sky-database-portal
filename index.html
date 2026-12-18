@@ -296,7 +296,7 @@
         <a href="Rolling_Sky_Level_List.html" class="portal-card">
             <div>
                 <h3 id="card1-title">Rolling Sky Level List</h3>
-                <p id="card1-desc">Explore the complete list of official, event, fanmade, and co-creation levels with difficulty ratings and personal progress tracking.</p>
+                <p id="card1-desc"></p>
             </div>
             <div class="portal-card-footer">
                 <span id="card1-link">Open List →</span>
@@ -307,10 +307,21 @@
         <a href="RS_Original_Source_Song_Composer_List.html" class="portal-card">
             <div>
                 <h3 id="card2-title">Original Source Song & Composer List</h3>
-                <p id="card2-desc">Discover the original source songs, composers, and soundtrack links for each Rolling Sky stage.</p>
+                <p id="card2-desc"></p>
             </div>
             <div class="portal-card-footer">
                 <span id="card2-link">Open List →</span>
+            </div>
+        </a>
+
+        <!-- 子ページ3へのリンク -->
+        <a href="RS_Release_Order_List.html" class="portal-card">
+            <div>
+                <h3 id="card3-title">Release Order List</h3>
+                <p id="card3-desc"></p>
+            </div>
+            <div class="portal-card-footer">
+                <span id="card3-link">Open List →</span>
             </div>
         </a>
     </div>
@@ -323,21 +334,27 @@
             title: "Rolling Sky Database Portal",
             heading: "Select Database",
             card1_title: "Level List",
-            card1_desc: "View levels sorted by difficulty or numerical order, and manage your personal completion progress.",
+            card1_desc: "You can manage your personal completion progress here.",
             card1_link: "Open List →",
             card2_title: "Original Source Song & Composer List",
-            card2_desc: "Discover original source songs, composers, and soundtrack links for select levels.",
-            card2_link: "Open List →"
+            card2_desc: "",
+            card2_link: "Open List →",
+            card3_title: "Release Order List",
+            card3_desc: "",
+            card3_link: "Open List →"
         },
         ja: {
             title: "ローリングスカイ データベースポータル",
             heading: "データベースを選択",
             card1_title: "ステージ一覧",
-            card1_desc: "難易度別一覧とナンバリング順一覧の閲覧、クリア進捗の管理が行えます。",
+            card1_desc: "ここでクリア進捗の管理が行えます。",
             card1_link: "一覧を開く →",
             card2_title: "原曲＆作曲者集",
-            card2_desc: "一部ステージの元となった原曲、作曲者、サウンドトラックへのリンクを確認できます。",
-            card2_link: "一覧を開く →"
+            card2_desc: "",
+            card2_link: "一覧を開く →",
+            card3_title: "リリース順一覧",
+            card3_desc: "",
+            card3_link: "一覧を開く →"
         }
     };
 
@@ -356,6 +373,9 @@
         document.getElementById('card2-title').innerText = dict.card2_title;
         document.getElementById('card2-desc').innerText = dict.card2_desc;
         document.getElementById('card2-link').innerText = dict.card2_link;
+        document.getElementById('card3-title').innerText = dict.card3_title;
+        document.getElementById('card3-desc').innerText = dict.card3_desc;
+        document.getElementById('card3-link').innerText = dict.card3_link;
     }
 
     function updateThemeUI(theme) {
